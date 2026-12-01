@@ -18,6 +18,27 @@
     spots.forEach(function (s) { s.addEventListener("click", function () { activate(s.dataset.part); }); });
     items.forEach(function (li) { li.querySelector("button").addEventListener("click", function () { activate(li.dataset.part); }); });
     activate("u1");
+
+    // magnifying loupe that follows the mouse (desktop only)
+    var fig = board.querySelector(".board-fig");
+    var img = fig && fig.querySelector("img");
+    var lens = fig && fig.querySelector(".loupe");
+    if (lens && window.matchMedia("(pointer: fine)").matches) {
+      var ZOOM = 2.6;
+      lens.style.backgroundImage = "url('" + img.getAttribute("src") + "')";
+      fig.addEventListener("pointermove", function (e) {
+        var r = img.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        if (x < 0 || y < 0 || x > r.width || y > r.height) { fig.classList.remove("lens"); return; }
+        var half = lens.clientWidth / 2;
+        fig.classList.add("lens");
+        lens.style.left = x + "px";
+        lens.style.top = y + "px";
+        lens.style.backgroundSize = r.width * ZOOM + "px " + r.height * ZOOM + "px";
+        lens.style.backgroundPosition = (half - x * ZOOM) + "px " + (half - y * ZOOM) + "px";
+      });
+      fig.addEventListener("pointerleave", function () { fig.classList.remove("lens"); });
+    }
   }
 
   // ---- jump bar: mark the section currently being read ----
