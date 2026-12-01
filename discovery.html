@@ -4,88 +4,160 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discovery Project: PCB Design | Sid Chintalapalli</title>
-  <meta name="description" content="Sid Chintalapalli's ECE 1100 Discovery Project: learning PCB design in Altium Designer by building a racecar ready-to-move light.">
+  <meta name="description" content="Sid Chintalapalli's ECE 1100 Discovery Project: learning PCB design in Altium Designer by designing a USB-C powered 555 timer board based on an FSAE racecar's ready-to-move light.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e23d14'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%23f8f6f0'%3ESC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <script src="assets/js/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <script src="assets/js/site.js?v=7" defer></script>
+  <script src="assets/js/discovery.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header"></header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero ds-hero">
       <div class="container">
         <div class="eyebrow">ECE 1100 · Discovery Project Feature</div>
         <h1>Learning PCB design, one racecar light at a time.</h1>
-        <p>For my Discovery Project I taught myself printed circuit board design in Altium Designer by building a small-scale version of an FSAE racecar's ready-to-move light.</p>
+        <p>I taught myself printed circuit board design in Altium Designer by building a keychain-sized version of an FSAE racecar's ready-to-move light.</p>
+        <div class="status-pill">Design complete · Fabrication next</div>
       </div>
     </section>
 
+    <section aria-label="Key specs">
+      <div class="container">
+        <dl class="spec">
+          <div><dt>Tool</dt><dd>Altium Designer</dd></div>
+          <div><dt>Core chip</dt><dd>555 timer</dd></div>
+          <div><dt>Power</dt><dd>USB-C</dd></div>
+          <div><dt>Board</dt><dd>2 layers</dd></div>
+          <div><dt>Parts</dt><dd>11</dd></div>
+          <div><dt>Form</dt><dd>Keychain</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="board-h">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Explore the board</div>
+          <h2 id="board-h">Tap a marker to see what each part does.</h2>
+        </div>
+
+        <div class="board">
+          <figure class="board-fig">
+            <img src="assets/img/discovery-board-3d.png" width="1185" height="1181" alt="3D render of Sid's printed circuit board in Altium Designer: a green board with a USB-C connector, an 8-pin timer chip, resistors, capacitors and a keychain hole">
+            <button class="hotspot" style="left:52.3%;top:19%" data-part="j1" aria-label="J1, USB-C connector">1</button>
+            <button class="hotspot" style="left:52.3%;top:38%" data-part="r9" aria-label="R9 and R10">2</button>
+            <button class="hotspot" style="left:52.5%;top:50.4%" data-part="u1" aria-label="U1, 555 timer">3</button>
+            <button class="hotspot" style="left:74%;top:50.8%" data-part="rc" aria-label="Resistors and capacitors">4</button>
+            <button class="hotspot" style="left:81.2%;top:20.5%" data-part="hole" aria-label="Keychain hole">5</button>
+            <button class="hotspot" style="left:79%;top:80%" data-part="gnd" aria-label="Ground copper pour">6</button>
+          </figure>
+
+          <ol class="board-legend">
+            <li data-part="j1">
+              <button type="button"><span class="n">1</span><span class="t">J1 · USB-C connector</span></button>
+              <p>Powers the board from any USB-C cable. The four large tabs anchor the connector to the board, and the row of small pads carries the signals.</p>
+            </li>
+            <li data-part="r9">
+              <button type="button"><span class="n">2</span><span class="t">R9 + R10 · USB-C resistors</span></button>
+              <p>Two resistors right behind the port. On a power-only USB-C board, resistors like these tell the charger it can safely supply 5&nbsp;V.</p>
+            </li>
+            <li data-part="u1">
+              <button type="button"><span class="n">3</span><span class="t">U1 · 555 timer</span></button>
+              <p>The 8-pin chip at the center of the design. It generates the timing signal that drives the light.</p>
+            </li>
+            <li data-part="rc">
+              <button type="button"><span class="n">4</span><span class="t">R1–R3, C1–C4 · Passives</span></button>
+              <p>The resistors and capacitors around the timer set its timing and keep its power supply smooth. Keeping them close to U1 keeps the traces short.</p>
+            </li>
+            <li data-part="hole">
+              <button type="button"><span class="n">5</span><span class="t">Keychain hole</span></button>
+              <p>A mounting hole in the corner, so the finished board can hang on a keyring.</p>
+            </li>
+            <li data-part="gnd">
+              <button type="button"><span class="n">6</span><span class="t">Ground pour</span></button>
+              <p>The copper fill across the board connects to ground. It gives every part a short return path and reduces electrical noise.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="caption">3D render of my board in Altium Designer. Image created by Sid Chintalapalli.</p>
+      </div>
+    </section>
+
+    <nav class="jump" aria-label="On this page">
+      <div class="container">
+        <a href="#overview"><b>01</b>Overview</a>
+        <a href="#problem"><b>02</b>Problem</a>
+        <a href="#process"><b>03</b>Process</a>
+        <a href="#outcome"><b>04</b>Outcome</a>
+        <a href="#reflection"><b>05</b>Reflection</a>
+      </div>
+    </nav>
+
     <section style="padding-bottom:80px">
-      <div class="container" style="max-width:900px">
+      <div class="container ds-body">
 
-        <div class="notice">
-          <span class="mono">IN PROGRESS</span>
-          <span>The board design is complete. Manufacturing the physical board is the next step, and this page will be updated with the results before the Discovery Project Showcase.</span>
-        </div>
-
-        <figure class="media reveal" style="margin:0 0 12px;aspect-ratio:16/9">
-          <img src="assets/img/discovery-1.jpg" alt="PCB layout of the ready-to-move light, designed by Sid in Altium Designer">
-        </figure>
-        <p class="caption">My board layout in Altium Designer. Image created by Sid Chintalapalli.</p>
-
-        <div class="ds-steps reveal" aria-label="Project structure">
-          <div class="ds-step"><b>01</b>Overview</div>
-          <div class="ds-step"><b>02</b>The Problem</div>
-          <div class="ds-step"><b>03</b>The Process</div>
-          <div class="ds-step"><b>04</b>The Outcome</div>
-          <div class="ds-step"><b>05</b>Reflection</div>
-        </div>
-
-        <div class="ds-section reveal">
+        <div class="ds-section" id="overview">
           <div class="eyebrow">01 · Overview</div>
           <h2>What this project is</h2>
           <p>For my Discovery Project, I decided to learn printed circuit board (PCB) design and manufacturing. Almost every electronic product, from a phone to a racecar, is built around a PCB, so being able to design one is a core skill in electrical engineering today.</p>
-          <p>To learn it, I designed a real board: a small-scale version of the <strong>ready-to-move light</strong> on a Formula SAE electric racecar. This is the light that indicates when the car is fully ready and can officially start.</p>
+          <p>To learn it, I designed a real board: a keychain-sized version of the <strong>ready-to-move light</strong> on a Formula SAE electric racecar. This is the light that indicates when the car is fully ready and can officially start. My version is built around a <strong>555 timer</strong> chip and is powered through a <strong>USB-C</strong> port.</p>
         </div>
 
-        <div class="ds-section reveal">
+        <div class="ds-section" id="problem">
           <div class="eyebrow">02 · The Problem</div>
           <h2>The Problem</h2>
           <p>Before this project I had built plenty of electronics, but always by soldering wires between ready-made modules, as I did on my game controller and my drones. That works for a prototype, but it isn't how real electronics are made. On HyTech Racing's electric racecar, every electrical system lives on a custom PCB, and I couldn't contribute to that work until I knew how to design one.</p>
-          <p>So the question for this project was simple: can I go from never having designed a circuit board to completing a board that serves a real purpose on a racecar?</p>
+          <p class="pull">Can I go from never having designed a circuit board to finishing a board that serves a real purpose on a racecar?</p>
         </div>
 
-        <div class="ds-section reveal">
+        <div class="ds-section" id="process">
           <div class="eyebrow">03 · The Process</div>
           <h2>The Process</h2>
           <p>I learned <strong>Altium Designer</strong>, the professional PCB design software that HyTech Racing uses. I had two main sources:</p>
-          <ul class="muted" style="padding-left:1.1em">
+          <ul class="ds-list">
             <li><strong>HyTech's own documentation.</strong> The team keeps an internal library of guides, which I worked through to learn its design process and standards.</li>
             <li><strong>AI as a tutor.</strong> I used AI tools to teach me keyboard shortcuts and faster ways of working while I was designing the board, which made the software far less intimidating.</li>
           </ul>
           <p>Choosing the ready-to-move light as my first board was deliberate. It is small enough for a beginner to finish, but it is a real part of an FSAE car, so I was learning on a design that matters and not on a made-up exercise.</p>
+
+          <ol class="track" aria-label="Project progress">
+            <li class="done"><span class="k">01</span><strong>Learn Altium</strong><span>HyTech guides and AI shortcuts</span></li>
+            <li class="done"><span class="k">02</span><strong>Schematic</strong><span>Wire up the 555 timer circuit</span></li>
+            <li class="done"><span class="k">03</span><strong>Layout</strong><span>Place parts, route traces, pour ground</span></li>
+            <li class="done"><span class="k">04</span><strong>3D check</strong><span>Review the board in Altium's 3D view</span></li>
+            <li class="next"><span class="k">05</span><strong>Fabricate</strong><span>Build it at the HIVE Makerspace</span></li>
+          </ol>
         </div>
 
-        <div class="ds-section reveal">
+        <div class="ds-section" id="outcome">
           <div class="eyebrow">04 · The Outcome</div>
           <h2>The Outcome</h2>
-          <p>I completed the design of my small-scale ready-to-move light board in Altium Designer, and I can now take a circuit from an idea to a finished board layout. That was the main goal of the project, and it is a skill I am already using on HyTech's electrical team.</p>
+          <p>I completed the full design in Altium Designer: a two-layer board with eleven components, a USB-C power input, a 555 timer, and a keychain hole so the finished board can hang on a keyring. Altium's 3D view, shown at the top of this page, let me check how every part fits before anything is built. I can now take a circuit from an idea to a finished board layout, and it is a skill I am already using on HyTech's electrical team.</p>
           <p>The second half, <strong>physically manufacturing the board</strong>, is still ahead of me. I plan to learn and work at the HIVE Makerspace, Georgia Tech's electrical makerspace, to build it. I haven't reached that step yet, but I plan to in the near future, and I will add photos of the finished board here.</p>
         </div>
 
-        <div class="ds-section reveal">
+        <div class="ds-section" id="reflection">
           <div class="eyebrow">05 · Reflection</div>
           <h2>What I learned and what's next</h2>
           <p>The biggest lesson was that a complicated professional tool becomes manageable when you learn it through a real project. Reading documentation alone would not have stuck. Having a specific board to finish gave every new skill a purpose.</p>
           <p>I also learned that design is only half of the job. Knowing both how a board is designed and how it is physically made matters to me, because my goal is to work on electrical systems in the automotive and aviation fields, where hardware has to be built, tested and trusted. This project is my first step toward that, and manufacturing the board is the next one.</p>
         </div>
 
-        <div class="btn-row" style="margin-top:24px">
+        <div class="ds-section" id="files">
+          <div class="eyebrow">Design files</div>
+          <div class="files">
+            <a class="file" href="assets/img/discovery-board-3d.png" target="_blank" rel="noopener"><span class="ext">PNG</span><span><strong>3D board render</strong><small>Full-size image from Altium Designer</small></span></a>
+            <a class="file" href="assets/files/555-timer-keychain.dwg" download><span class="ext">DWG</span><span><strong>Board drawing</strong><small>AutoCAD file exported from Altium, 130 KB</small></span></a>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:28px">
           <a class="btn btn-ghost" href="projects.html">← All projects</a>
           <a class="btn btn-primary" href="career.html">My career goals →</a>
         </div>
