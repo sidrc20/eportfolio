@@ -649,6 +649,23 @@ strong { font-weight: 600; }
 .future strong { display: block; font-family: var(--font-head); font-weight: 800; font-size: 1.3rem; text-transform: uppercase; line-height: 1.05; margin-bottom: 2px; }
 .future span { font-size: 0.9rem; color: var(--ink-2); }
 
+/* 3D render / 2D layout compare */
+.compare { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.compare span { flex: none; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper); }
+.compare input[type="range"] { flex: 1; max-width: 460px; accent-color: var(--accent); cursor: ew-resize; }
+.board-fig { --pos: 50%; overflow: hidden; }
+.layout-img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; clip-path: inset(0 0 0 var(--pos)); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); z-index: 2; width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
+.compare-line::before, .compare-line::after {
+  position: absolute; top: 10px; padding: 3px 7px; white-space: nowrap;
+  background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em;
+}
+.compare-line::before { content: "3D"; right: 8px; }
+.compare-line::after { content: "LAYOUT"; left: 8px; }
+.board-fig .loupe { z-index: 3; }
+.board-fig .hotspot { z-index: 4; }
+
+
 
 
 /* ---------- contact ---------- */

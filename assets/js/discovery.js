@@ -19,17 +19,29 @@
     items.forEach(function (li) { li.querySelector("button").addEventListener("click", function () { activate(li.dataset.part); }); });
     activate("u1");
 
-    // magnifying loupe that follows the mouse (desktop only)
+    // 3D render / 2D layout compare slider
     var fig = board.querySelector(".board-fig");
     var img = fig && fig.querySelector("img");
+    var layout = fig && fig.querySelector(".layout-img");
+    var range = document.querySelector(".compare input[type=range]");
+    var pos = 50;
+    if (range && fig) {
+      var setPos = function () { pos = Number(range.value); fig.style.setProperty("--pos", pos + "%"); };
+      range.addEventListener("input", setPos);
+      setPos();
+    }
+
+    // magnifying loupe that follows the mouse (desktop only), showing whichever view is under it
     var lens = fig && fig.querySelector(".loupe");
     if (lens && window.matchMedia("(pointer: fine)").matches) {
       var ZOOM = 2.6;
-      lens.style.backgroundImage = "url('" + img.getAttribute("src") + "')";
+      var shown = "";
       fig.addEventListener("pointermove", function (e) {
         var r = img.getBoundingClientRect();
         var x = e.clientX - r.left, y = e.clientY - r.top;
         if (x < 0 || y < 0 || x > r.width || y > r.height) { fig.classList.remove("lens"); return; }
+        var src = layout && (x / r.width) * 100 >= pos ? layout.getAttribute("src") : img.getAttribute("src");
+        if (src !== shown) { lens.style.backgroundImage = "url('" + src + "')"; shown = src; }
         var half = lens.clientWidth / 2;
         fig.classList.add("lens");
         lens.style.left = x + "px";
