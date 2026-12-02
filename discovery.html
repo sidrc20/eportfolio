@@ -44,7 +44,7 @@
       <div class="container">
         <div class="ds-dark-head">
           <div>
-            <div class="eyebrow">Explore the board</div>
+            <div class="eyebrow">Explore the board · bottom side</div>
             <h2 id="board-h">Twelve parts. One board.</h2>
           </div>
           <p class="mono">Tap a marker to see what it does. Slide to compare the 3D render with the copper layout.<span class="loupe-tip"> Hover to magnify.</span></p>
@@ -58,8 +58,8 @@
 
         <div class="board">
           <figure class="board-fig">
-            <img src="assets/img/discovery-board-3d.png" width="1185" height="1181" alt="3D render of Sid's printed circuit board in Altium Designer: a green board with a USB-C connector, an 8-pin timer chip, resistors, capacitors and a keychain hole">
-            <img class="layout-img" src="assets/img/discovery-layout-aligned.png" width="1185" height="1181" alt="2D copper layout of the same board in Altium: red top-layer traces over a blue bottom-layer ground pour">
+            <img src="assets/img/discovery-board-3d.png" width="1185" height="1181" alt="3D render of the bottom side of Sid's printed circuit board in Altium Designer: a green board with a USB-C connector, an 8-pin timer chip, resistors, capacitors and a keychain hole">
+            <img class="layout-img" src="assets/img/discovery-layout-aligned.png" width="1185" height="1181" alt="2D copper layout of the same board in Altium, drawn in red and blue">
             <span class="compare-line" aria-hidden="true"></span>
             <div class="loupe" aria-hidden="true"></div>
             <button class="hotspot" style="left:52.3%;top:19%" data-part="j1" aria-label="J1, USB-C connector">1</button>
@@ -68,7 +68,7 @@
             <button class="hotspot" style="left:74%;top:50.8%" data-part="rc" aria-label="Resistors and capacitors">4</button>
             <button class="hotspot" style="left:81.2%;top:20.5%" data-part="hole" aria-label="Keychain hole">5</button>
             <button class="hotspot" style="left:79%;top:80%" data-part="gnd" aria-label="Ground copper pour">6</button>
-            <button class="hotspot" style="left:27.3%;top:72.7%" data-part="d1" aria-label="D1, LED pads">7</button>
+            <button class="hotspot" style="left:27.3%;top:72.7%" data-part="via" aria-label="Vias to the LED side">7</button>
           </figure>
 
           <ol class="board-legend">
@@ -96,9 +96,9 @@
               <button type="button"><span class="n">6</span><span class="t">Ground pour</span></button>
               <p>The copper fill across the board connects to ground. It gives every part a short return path and reduces electrical noise.</p>
             </li>
-            <li data-part="d1">
-              <button type="button"><span class="n">7</span><span class="t">D1 · LED pads</span></button>
-              <p>Two through-hole pads for D1, the LED that lights up. It is the twelfth part, and the only one without a 3D model in the render.</p>
+            <li data-part="via">
+              <button type="button"><span class="n">7</span><span class="t">Vias to the LED side</span></button>
+              <p>Two plated holes that carry the LED connections through to the top side of the board, where the six LEDs are mounted.</p>
             </li>
           </ol>
         </div>
@@ -109,7 +109,7 @@
           <figure><img src="assets/img/discovery-detail-passives.png" width="800" height="600" loading="lazy" alt="Close-up of capacitors C1 to C4 and resistor R1"><figcaption><b>03</b>Passives</figcaption></figure>
           <figure><img src="assets/img/discovery-detail-hole.png" width="800" height="600" loading="lazy" alt="Close-up of the keychain hole in the corner of the board"><figcaption><b>04</b>Keychain hole</figcaption></figure>
         </div>
-        <p class="caption">3D render and 2D layout of my board in Altium Designer, with detail crops. The layout is flipped to match the 3D view, so some pad labels read backwards. Images created by Sid Chintalapalli.</p>
+        <p class="caption">Bottom side of my board in Altium Designer: 3D render and 2D layout, with detail crops. The layout is flipped to match the 3D view, so some pad labels read backwards. Images created by Sid Chintalapalli.</p>
       </div>
     </section>
 
@@ -186,19 +186,10 @@
           </ol>
         </div>
 
-        <div class="ds-section" id="files">
-          <div class="eyebrow">Design files</div>
-          <div class="files">
-            <a class="file" href="assets/img/discovery-board-3d.png" target="_blank" rel="noopener"><span class="ext">PNG</span><span><strong>3D board render</strong><small>Full-size image from Altium Designer</small></span></a>
-            <a class="file" href="assets/img/discovery-layout.png" target="_blank" rel="noopener"><span class="ext">PNG</span><span><strong>2D copper layout</strong><small>Both copper layers, as exported from Altium</small></span></a>
-            <a class="file" href="assets/files/555-timer-keychain.dwg" download><span class="ext">DWG</span><span><strong>Board drawing</strong><small>AutoCAD file exported from Altium, 130 KB</small></span></a>
-          </div>
-        </div>
-
         <div class="ds-section" id="gallery">
           <div class="eyebrow">07 · Gallery</div>
           <h2>Behind the board</h2>
-          <p>The schematics I drew in Altium, and the underside of the finished design. Click any image to see it full size.</p>
+          <p>The schematics I drew in Altium, and the top side of the board, where the LEDs sit. Click any image to see it full size.</p>
           <div class="ds-gallery">
             <figure>
               <button type="button" class="ds-shot" aria-label="View the 555 timer schematic full size"><img src="assets/img/discovery-schematic-555.png" width="1083" height="1179" loading="lazy" alt="Altium schematic of the 555 timer circuit: an LM555 timer with R1, R2 and C1 setting its timing, and its output driving six yellow LEDs, D1 to D6, through resistor R3"></button>
@@ -209,11 +200,20 @@
               <figcaption><b>02</b><span><strong>USB-C port schematic</strong>J1 supplies the 5&nbsp;V rail. R9 and R10 (5.1&nbsp;kΩ) pull the CC lines to ground so a charger knows to provide power.</span></figcaption>
             </figure>
             <figure>
-              <button type="button" class="ds-shot" aria-label="View the bottom of the board full size"><img src="assets/img/discovery-board-bottom.png" width="1143" height="1069" loading="lazy" alt="3D render of the underside of the board, with six small LEDs mounted on this side"></button>
-              <figcaption><b>03</b><span><strong>Bottom side, 3D render</strong>The underside of the board, where the six LEDs are mounted.</span></figcaption>
+              <button type="button" class="ds-shot" aria-label="View the top of the board full size"><img src="assets/img/discovery-board-top.png" width="1143" height="1069" loading="lazy" alt="3D render of the top side of the board, with six small LEDs mounted on this side"></button>
+              <figcaption><b>03</b><span><strong>Top side, 3D render</strong>The top of the board, where the six LEDs are mounted.</span></figcaption>
             </figure>
           </div>
           <p class="caption">Schematics and render created by Sid Chintalapalli in Altium Designer.</p>
+        </div>
+
+        <div class="ds-section" id="files">
+          <div class="eyebrow">Design files</div>
+          <div class="files">
+            <a class="file" href="assets/img/discovery-board-3d.png" target="_blank" rel="noopener"><span class="ext">PNG</span><span><strong>3D board render</strong><small>Bottom side, full-size image from Altium Designer</small></span></a>
+            <a class="file" href="assets/img/discovery-layout.png" target="_blank" rel="noopener"><span class="ext">PNG</span><span><strong>2D copper layout</strong><small>Both copper layers, as exported from Altium</small></span></a>
+            <a class="file" href="assets/files/555-timer-keychain.dwg" download><span class="ext">DWG</span><span><strong>Board drawing</strong><small>AutoCAD file exported from Altium, 130 KB</small></span></a>
+          </div>
         </div>
 
         <div class="btn-row" style="margin-top:28px">
