@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
-  <script src="assets/js/site.js?v=9" defer></script>
-  <script src="assets/js/discovery.js?v=9" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <script src="assets/js/site.js?v=10" defer></script>
+  <script src="assets/js/discovery.js?v=10" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -121,6 +121,7 @@
         <a href="#outcome"><b>04</b>Outcome</a>
         <a href="#reflection"><b>05</b>Reflection</a>
         <a href="#further"><b>06</b>Further</a>
+        <a href="#gallery"><b>07</b>Gallery</a>
       </div>
     </nav>
 
@@ -194,12 +195,39 @@
           </div>
         </div>
 
+        <div class="ds-section" id="gallery">
+          <div class="eyebrow">07 · Gallery</div>
+          <h2>Behind the board</h2>
+          <p>The schematics I drew in Altium, and the underside of the finished design. Click any image to see it full size.</p>
+          <div class="ds-gallery">
+            <figure>
+              <button type="button" class="ds-shot" aria-label="View the 555 timer schematic full size"><img src="assets/img/discovery-schematic-555.png" width="1083" height="1179" loading="lazy" alt="Altium schematic of the 555 timer circuit: an LM555 timer with R1, R2 and C1 setting its timing, and its output driving six yellow LEDs, D1 to D6, through resistor R3"></button>
+              <figcaption><b>01</b><span><strong>555 timer schematic</strong>The LM555 runs in astable mode: R1, R2 and C1 set the blink rate, about three flashes per second, and R3 feeds six yellow LEDs (D1–D6).</span></figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ds-shot" aria-label="View the USB-C port schematic full size"><img src="assets/img/discovery-schematic-usbc.png" width="668" height="639" loading="lazy" alt="Altium schematic of the USB-C port: connector J1 supplies 5 volts, with 5.1 kilohm resistors R9 and R10 on the CC lines to ground"></button>
+              <figcaption><b>02</b><span><strong>USB-C port schematic</strong>J1 supplies the 5&nbsp;V rail. R9 and R10 (5.1&nbsp;kΩ) pull the CC lines to ground so a charger knows to provide power.</span></figcaption>
+            </figure>
+            <figure>
+              <button type="button" class="ds-shot" aria-label="View the bottom of the board full size"><img src="assets/img/discovery-board-bottom.png" width="1143" height="1069" loading="lazy" alt="3D render of the underside of the board, with six small LEDs mounted on this side"></button>
+              <figcaption><b>03</b><span><strong>Bottom side, 3D render</strong>The underside of the board, where the six LEDs are mounted.</span></figcaption>
+            </figure>
+          </div>
+          <p class="caption">Schematics and render created by Sid Chintalapalli in Altium Designer.</p>
+        </div>
+
         <div class="btn-row" style="margin-top:28px">
           <a class="btn btn-ghost" href="projects.html">← All projects</a>
           <a class="btn btn-primary" href="career.html">My career goals →</a>
         </div>
       </div>
     </section>
+    <dialog class="lightbox" aria-label="Image viewer">
+      <button class="lb-close" type="button" aria-label="Close">×</button>
+      <button class="lb-prev" type="button" aria-label="Previous image">←</button>
+      <figure><img alt=""><figcaption><span class="lb-count mono"></span><span class="lb-cap"></span></figcaption></figure>
+      <button class="lb-next" type="button" aria-label="Next image">→</button>
+    </dialog>
   </main>
 
   <footer id="site-footer"></footer>
